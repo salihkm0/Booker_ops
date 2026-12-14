@@ -28,6 +28,7 @@ import {
   INDIA_WORK_ROWS,
 } from "../../lib/india-data";
 import { ChartRevealProvider } from "../shared/chart-reveal-provider";
+import { SplashScreen } from "./splash-screen";
 import {
   AdminWorkspaceProvider,
   ROLE_PROFILES,
@@ -714,6 +715,7 @@ function ShellFrame({ children }: { children: ReactNode }) {
 export function AdminWorkspaceShell({ children }: { children: ReactNode }) {
   return (
     <AdminWorkspaceProvider>
+      <SplashScreen />
       <ShellFrame>{children}</ShellFrame>
     </AdminWorkspaceProvider>
   );
