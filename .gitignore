@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+.expo/
+android/
+ios/
+coverage/
+playwright-report/
+test-results/
+.turbo/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+packages/db/generated/

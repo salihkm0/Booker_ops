@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Booker Ops Client",
+    "slug": "booker-ops-client",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "bookerops",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bookerops.client"
+    },
+    "android": {
+      "package": "com.bookerops.client"
+    }
+  }
+}

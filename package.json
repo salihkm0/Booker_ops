@@ -1,0 +1,43 @@
+{
+  "name": "booker-ops",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:staff-web": "pnpm --filter @booker-ops/staff-web dev",
+    "dev:client-web": "pnpm --filter @booker-ops/client-web dev",
+    "dev:admin-web": "pnpm --filter @booker-ops/admin-web dev",
+    "dev:client-mobile": "pnpm --filter @booker-ops/client-mobile dev",
+    "dev:api": "pnpm --filter @booker-ops/api dev",
+    "dev:worker": "pnpm --filter @booker-ops/worker dev",
+    "build": "turbo build",
+    "build:staff-web": "pnpm --filter @booker-ops/staff-web... build",
+    "build:client-web": "pnpm --filter @booker-ops/client-web... build",
+    "build:admin-web": "pnpm --filter @booker-ops/admin-web... build",
+    "build:client-mobile": "pnpm --filter @booker-ops/client-mobile... build",
+    "build:api": "pnpm --filter @booker-ops/api... build",
+    "build:worker": "pnpm --filter @booker-ops/worker... build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "test:integration": "turbo test:integration",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:validate": "pnpm --filter @booker-ops/db db:validate",
+    "db:generate": "pnpm --filter @booker-ops/db db:generate",
+    "db:migrate": "pnpm --filter @booker-ops/db db:migrate",
+    "db:reset": "pnpm --filter @booker-ops/db db:reset"
+  },
+  "devDependencies": {
+    "@booker-ops/eslint-config": "workspace:*",
+    "@booker-ops/typescript-config": "workspace:*",
+    "eslint": "9.39.4",
+    "prettier": "3.9.0",
+    "turbo": "2.6.3",
+    "typescript": "6.0.3"
+  }
+}

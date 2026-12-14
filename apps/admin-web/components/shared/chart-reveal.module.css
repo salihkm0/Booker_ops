@@ -1,0 +1,61 @@
+@property --bo-chart-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@keyframes reveal {
+  from {
+    --bo-chart-progress: 0;
+  }
+  to {
+    --bo-chart-progress: 1;
+  }
+}
+
+/* Filters and pagination should show final values without a second width tween. */
+.chart :global(.bo-progress) > span {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chart[data-reveal="pending"] {
+    --bo-chart-progress: 0;
+  }
+  .chart[data-reveal="playing"] {
+    animation: reveal 500ms ease-out both;
+  }
+
+  .chart:not([data-reveal="done"]) :global(.bo-progress) > span {
+    transform-origin: left;
+    transform: scaleX(var(--bo-chart-progress));
+  }
+
+  .chart[data-chart="donut"]:not([data-reveal="done"]) svg {
+    /* The shared donut is rotated -90deg, so its right edge is twelve o'clock. */
+    mask-image: conic-gradient(
+      from 90deg,
+      #000 calc(var(--bo-chart-progress) * 360deg),
+      transparent 0deg
+    );
+  }
+
+  .chart[data-chart="line"]:not([data-reveal="done"]) :has(> svg) {
+    container-type: inline-size;
+    /* Travel just past each endpoint to include the full first and last dots. */
+    --edge: calc(var(--bo-chart-progress) * 1.04 - 0.02);
+  }
+  .chart[data-chart="line"]:not([data-reveal="done"]) svg > path {
+    /* Lines and fills share the SVG viewport. Grid lines stay outside this clip. */
+    clip-path: inset(-10% calc((1 - var(--edge)) * 100%) -10% -3%) view-box;
+  }
+  .chart[data-chart="line"]:not([data-reveal="done"]) svg ~ span {
+    clip-path: inset(0 calc(50% + var(--point-x, 105cqw) - var(--edge) * 100cqw) 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart * {
+    transition: none !important;
+  }
+}

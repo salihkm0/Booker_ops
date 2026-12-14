@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+.expo/
+android/
+ios/
+coverage/
+.turbo/
+packages/db/generated/
+pnpm-lock.yaml

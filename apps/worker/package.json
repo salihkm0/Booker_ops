@@ -1,0 +1,28 @@
+{
+  "name": "@booker-ops/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@booker-ops/config": "workspace:*",
+    "@booker-ops/contracts": "workspace:*",
+    "@booker-ops/db": "workspace:*",
+    "bullmq": "5.81.6",
+    "ioredis": "5.11.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.0.1",
+    "tsx": "4.21.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.9"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "extends": "../../packages/typescript-config/expo.json",
+  "include": ["index.ts", "App.tsx", "src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
+}

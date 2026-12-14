@@ -1,0 +1,26 @@
+{
+  "name": "@booker-ops/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "prisma generate --schema prisma/schema.prisma && tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate --schema prisma/schema.prisma",
+    "db:validate": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/run-prisma.mjs validate --schema prisma/schema.prisma",
+    "db:migrate": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/run-prisma.mjs migrate deploy --schema prisma/schema.prisma",
+    "db:dev": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/run-prisma.mjs migrate dev --schema prisma/schema.prisma",
+    "db:reset": "node --env-file-if-exists=../../.env --env-file-if-exists=.env scripts/run-prisma.mjs migrate reset --force --schema prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.0.1",
+    "prisma": "6.19.0",
+    "typescript": "6.0.3"
+  }
+}
